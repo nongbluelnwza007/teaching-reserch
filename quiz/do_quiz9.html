@@ -2,6 +2,7 @@
 <html lang="th">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>แบบทดสอบ หน่วยที่ 9 - KTCM</title>
     <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;700&display=swap" rel="stylesheet">
     <style>
@@ -42,6 +43,42 @@
         .modal-btn-confirm:hover { background: #ca8a04; }
         .modal-btn-cancel { flex: 1; padding: 12px; background: #64748b; border: none; border-radius: 12px; color: white; font-weight: 700; font-size: 16px; font-family: inherit; cursor: pointer; transition: 0.2s; }
         .modal-btn-cancel:hover { background: #475569; }
+
+        /* สำหรับหน้าจอมือถือที่มีความกว้างไม่เกิน 768px */
+@media only screen and (max-width: 768px) {
+    /* 1. ขยายกล่องหลักให้เต็มจอ */
+    .contact-container, .dashboard-container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    /* 2. จัดการการ์ดอาจารย์ให้เรียงแนวตั้ง */
+    .instructor-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    .instructor-main {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    /* 3. ปรับ Stats Grid ใน Dashboard จาก 4 คอลัมน์ เป็น 2 คอลัมน์ */
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* 4. ปรับขนาดฟอนต์ให้เล็กลงหน่อยในมือถือ */
+    .contact-title { font-size: 22px; }
+    .stat-value { font-size: 20px; }
+}
+
+/* สำหรับมือถือจอเล็กมาก (แนวตั้ง) */
+@media only screen and (max-width: 480px) {
+    .stats-grid {
+        grid-template-columns: 1fr; /* เรียงแถวเดียว */
+    }
+}
     </style>
 </head>
 <body>
